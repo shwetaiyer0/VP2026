@@ -6,7 +6,7 @@
 }
 .banner {
   padding-block: 8% 6%;
-  padding-inline: 10% 5%;
+  padding-inline: 8% 5%;
   position: relative;
   border-bottom: 1.5px solid black;
 }
@@ -41,6 +41,7 @@
   position: fixed;
   top: 80%;
   right: 10%;
+  z-index: 1000;
 }
 
 .why-attend {
@@ -80,11 +81,14 @@
 }
 
 .register .yellow-bg, .register .pink-bg {
-  padding-block: 5%;
+  padding-block: 0%;
   padding-inline: 5%;
   width: 50%;
   border-top: 1.5px solid black;
-  border-bottom: 0;
+  border-bottom: 1.5px solid black;
+}
+.register .medium-heading {
+  margin-block-start: 12rem;
 }
 .yellow-bg {
   background: #FCD979 0% 0% no-repeat padding-box;
@@ -102,7 +106,7 @@
   align-items: center;
 }
 .speaker .w-50 {
-  padding-inline-start: 5%;
+  padding-inline-start: 8%;
 }
 .speaker img {
   float: right;
@@ -131,8 +135,8 @@
 }
 .banner-text {
   position: absolute;
-  top: 42.5%;
-  left: 42%;
+  top: 39.5%;
+  left: 45%;
   width: 18%;
   z-index: 5;
 }
@@ -150,11 +154,12 @@
   width: 75%;
   height: 300px;
 }
-.speaker .medium-heading {
+.speaker .medium-heading, .why-study .medium-heading {
   margin-block-start: 0%;
 }
 
 @media only screen and (max-width: 768px) {
+
 
   /* Upcoming events - classes page */
   .banner {
@@ -212,6 +217,9 @@
   .why-study .w-25 {
     text-align: center;
   }
+  .why-study h2, .why-study p {
+    font-size: 0.9rem;
+  }
 
   .talk-images .w-50, .talk-images .beige-bg {
     width: 50%;
@@ -228,17 +236,17 @@
   }
 
   .speaker {
-    border-bottom: 1.5px solid black;
   }
   .speaker img {
     width: 100%;
     display: block;
+    padding-block: 5% 10%;
     margin-inline: auto;
     float: none;
   }
   .speaker .w-50 {
-    width: 88%;
-    padding-inline: 6%;
+    width: 80%;
+    padding-inline: 10%;
   }
   .speaker p {
     width: 100%;
@@ -248,13 +256,16 @@
   }
 
   .register .pink-bg, .register .yellow-bg {
-    width: 100%;
+    width: 88%;
+    padding-inline: 6%;
     border-top: 0;
     border-left: 0;
   }
   .register .pink-bg {
-    border-bottom: 1.5px solid black;
     padding-inline-start: 6%;
+  }
+  .register .medium-heading {
+    margin-block-start: 0rem;
   }
 
   .why-study .w-25 {
