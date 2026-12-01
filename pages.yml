@@ -3,17 +3,283 @@ media:
   output: /images
 
 content:
-  - name: pages
-    label: Pages
-    type: collection
-    files:
-      - name: index
-        label: Home Page
-        path: index.html
+
+  # ---------------------------------------------------------------
+  # WEEKLY CLASS LIST (the data behind the class list and map)
+  # File location: js/classData.json
+  # ---------------------------------------------------------------
+  - name: classes
+    label: Weekly Classes (venue, timing, add/delete)
+    type: file
+    path: js/classData.json
+    format: json
+    fields:
+      - name: classes
+        label: Classes
+        type: object
+        list: true
         fields:
-          - name: title
-            label: Page Title
-            type: string
-          - name: body
-            label: Page Content
-            type: rich-text
+          - { name: text, label: Class name, type: string }
+          - name: day
+            label: Day
+            type: select
+            options:
+              values: [MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY]
+          - { name: time, label: Timing (e.g. 11 am - 12 noon), type: string }
+          - name: area
+            label: Area
+            type: select
+            options:
+              values: [AUNDH, BALEWADI, BANER, BHUGAON, CAMP, CHINCHWAD, GHORPADI, HADAPSAR, KALYANI NAGAR, KHARADI, KONDHWA, KOREGAON PARK, MUNDHWA, PIMPLE SAUDAGAR, SHIVAJI NAGAR, SOPAN BAUG, VIMAN NAGAR]
+          - { name: location, label: Full address / venue, type: text }
+          - { name: contact, label: Contact (Name - phone), type: string }
+          - { name: lat, label: Latitude, type: number }
+          - { name: lng, label: Longitude, type: number }
+          - { name: youth, label: "Youth class?", type: boolean }
+
+  # ---------------------------------------------------------------
+  # HOME PAGE
+  # ---------------------------------------------------------------
+  - name: home
+    label: Home Page
+    type: file
+    path: content/home.json
+    format: json
+    fields:
+      - name: banner
+        label: Top banner
+        type: object
+        fields:
+          - { name: heading, label: Main heading, type: text }
+          - { name: text, label: Sub-text, type: text }
+          - { name: tagline, label: Tagline, type: string }
+          - { name: image, label: Banner image, type: image }
+          - { name: cardTitle, label: Card title, type: string }
+          - { name: cardLinkText, label: Card link text, type: string }
+          - { name: cardLink, label: Card link URL, type: string }
+      - name: whatIs
+        label: What is Vedanta
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: aboutButton, label: First button text, type: string }
+          - { name: classesButton, label: Second button text, type: string }
+      - name: peace
+        label: Peace + Prosperity
+        type: object
+        fields:
+          - { name: italic, label: Italic word, type: string }
+          - { name: rest, label: Rest of line, type: string }
+          - { name: left, label: Left circle, type: string }
+          - { name: right, label: Right circle, type: string }
+      - name: experience
+        label: What you will experience
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: heading, label: Heading, type: text }
+          - { name: image, label: Main image, type: image }
+          - name: cards
+            label: The four cards (in order)
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: image, label: Image, type: image }
+      - name: academy
+        label: Vedanta Academy section
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: button, label: Button text, type: string }
+          - { name: image, label: Mobile image, type: image }
+
+  # ---------------------------------------------------------------
+  # WEEKLY PAGE (text and images; the class list itself is above)
+  # ---------------------------------------------------------------
+  - name: weekly
+    label: Weekly Classes Page (text and images)
+    type: file
+    path: content/weekly.json
+    format: json
+    fields:
+      - name: banner
+        label: Top banner
+        type: object
+        fields:
+          - { name: tag, label: Yellow button text, type: string }
+          - { name: title, label: Main heading, type: text }
+      - name: study
+        label: What is a study class
+        type: object
+        fields:
+          - { name: image, label: Image, type: image }
+          - { name: heading, label: Heading, type: text }
+          - { name: text, label: Text, type: text }
+      - { name: gallery, label: "Class photos (3, in order)", type: image, list: true }
+      - name: teachers
+        label: About our teachers
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: text }
+          - { name: text, label: Text, type: text }
+          - { name: image, label: Image, type: image }
+      - name: find
+        label: Find a class section
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: text }
+          - { name: label, label: Filter label, type: string }
+      - name: youth
+        label: Vedanta for Youth
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: text, label: Intro text, type: text }
+          - name: classes
+            label: Youth classes
+            type: object
+            list: true
+            fields:
+              - { name: image, label: Image, type: image }
+              - { name: title, label: Class name, type: string }
+              - { name: schedule, label: "Day | Time", type: string }
+              - { name: venue, label: Venue, type: text }
+              - { name: contact, label: Contact (Name - phone), type: string }
+      - name: faqs
+        label: FAQs
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: text }
+          - name: items
+            label: Questions (add, delete and reorder freely)
+            type: object
+            list: true
+            fields:
+              - { name: question, label: Question, type: string }
+              - { name: answer, label: Answer, type: text }
+
+  # ---------------------------------------------------------------
+  # ABOUT PAGE
+  # ---------------------------------------------------------------
+  - name: about
+    label: About Page
+    type: file
+    path: content/about.json
+    format: json
+    fields:
+      - name: banner
+        label: Top banner
+        type: object
+        fields:
+          - { name: title, label: Main heading, type: string }
+          - { name: text, label: Paragraphs, type: rich-text, options: { format: html } }
+          - { name: youthButton, label: Youth retreat button text, type: string }
+          - { name: youthLink, label: Youth retreat link, type: string }
+          - { name: adultButton, label: Adult retreat button text, type: string }
+          - { name: adultLink, label: Adult retreat link, type: string }
+      - name: swamiji
+        label: Swami A. Parthasarathy
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: intro, label: Intro paragraph, type: text }
+          - { name: image, label: Main image, type: image }
+          - { name: bio, label: Biography, type: rich-text, options: { format: html } }
+      - { name: logos, label: "Institution logos (8, in slider order)", type: image, list: true }
+      - { name: photos, label: "Photo collage (6, in order)", type: image, list: true }
+      - name: sunandaji
+        label: Sunandaji
+        type: object
+        fields:
+          - { name: image, label: Image, type: image }
+          - { name: heading, label: Heading, type: string }
+          - { name: text, label: Text, type: rich-text, options: { format: html } }
+          - { name: videoImage, label: Video thumbnail, type: image }
+
+  # ---------------------------------------------------------------
+  # GITA CLASS PAGE
+  # ---------------------------------------------------------------
+  - name: gita
+    label: Gita Class Page
+    type: file
+    path: content/gita.json
+    format: json
+    fields:
+      - name: banner
+        label: Top banner (schedule and venue)
+        type: object
+        fields:
+          - { name: image, label: Image, type: image }
+          - { name: heading, label: Heading, type: string }
+          - { name: tagline, label: Tagline, type: string }
+          - { name: schedule, label: Day and time (new line = line break), type: text }
+          - { name: venue, label: Venue address, type: text }
+          - { name: mapsText, label: Map link text, type: string }
+          - { name: mapsLink, label: Google Maps link, type: string }
+          - { name: description, label: Description line, type: string }
+          - { name: admission, label: Admission line, type: string }
+          - { name: button, label: Button text, type: string }
+      - name: why
+        label: Why attend
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: image, label: Image, type: image }
+          - name: items
+            label: The three reasons (in order)
+            type: object
+            list: true
+            fields:
+              - { name: icon, label: Icon, type: image }
+              - { name: title, label: Bold title, type: string }
+              - { name: text, label: Text, type: string }
+      - { name: photos, label: "Photo strip (3, in order)", type: image, list: true }
+      - name: about
+        label: About the class
+        type: object
+        fields:
+          - { name: italic, label: Italic heading, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: text, label: Text, type: rich-text, options: { format: html } }
+      - name: register
+        label: Registration section
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+      - name: speaker
+        label: Speaker
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: heading, label: Heading, type: string }
+          - { name: name, label: Name, type: string }
+          - { name: bio, label: Bio, type: text }
+      - name: faqs
+        label: FAQs
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: text }
+          - name: items
+            label: Questions (add, delete and reorder freely)
+            type: object
+            list: true
+            fields:
+              - { name: question, label: Question, type: string }
+              - { name: answer, label: Answer, type: text }
+
+  # ---------------------------------------------------------------
+  # FOOTER (shared by every page)
+  # ---------------------------------------------------------------
+  - name: site
+    label: Footer (all pages)
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - { name: phone, label: Enquiries phone, type: string }
+      - { name: email, label: Enquiries email, type: string }
+      - { name: copyright, label: Copyright line, type: string }
